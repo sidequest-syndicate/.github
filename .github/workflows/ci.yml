@@ -5,10 +5,13 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
 
 jobs:
   lint:
+    # CAR-1687: skip draft PRs (runs when marked ready).
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: Lint
     runs-on: ubuntu-latest
     steps:
